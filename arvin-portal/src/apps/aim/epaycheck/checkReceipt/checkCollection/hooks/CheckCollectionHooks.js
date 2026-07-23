@@ -41,7 +41,8 @@ const CheckCollectionHooks = (props) => {
   const dataListFormat    = useSelector((state) => state.EpayCheckReducer.dataListFormat); 
   const selectedItem      = useSelector((state) => state.EpayCheckReducer.selectedItem);
   const banks             = useSelector((state) => state.ReferenceReducer.phbanks);
-  const bank_accounts     = useSelector((state) => state.ReferenceReducer.bank_accounts)?.sort((a, b) => a.description.localeCompare(b.description)); 
+  // only active bank accounts (status = 1) are selectable as "Pay to the order of"
+  const bank_accounts     = useSelector((state) => state.ReferenceReducer.bank_accounts)?.filter((item) => Number(item?.status) === 1)?.sort((a, b) => a.description.localeCompare(b.description));
   const receipt_code      = props.receipt_code
   const receipt_number    = props.receipt_number
   const receipt_description = props.receipt_description ?? ""

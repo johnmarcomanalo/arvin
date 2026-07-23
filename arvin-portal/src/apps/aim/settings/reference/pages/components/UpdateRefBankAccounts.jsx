@@ -4,6 +4,7 @@ import { connect } from "react-redux";
 import { Field, formValueSelector, reduxForm } from "redux-form";
 import configure from "apps/configure/configure.json";
 import InputField from "components/inputFIeld/InputField";
+import CheckBoxComponent from "components/checkbox/CheckBox";
 import ButtonComponent from "components/button/Button";
 import { cancelRequest } from "../../../../../../api/api";
 import { putRefBankAccounts } from "../../actions/ReferenceActions";
@@ -37,6 +38,7 @@ let UpdateRefBankAccounts = (props) => {
       type: selected_ref?.type,
       bank_account_number: selected_ref?.bank_account_number,
       prefix: selected_ref?.prefix,
+      status: Number(selected_ref?.status) === 1,
     });
     return () => cancelRequest();
   }, []);
@@ -78,6 +80,23 @@ let UpdateRefBankAccounts = (props) => {
               label="Prefix (Document Prefix)"
               component={InputField}
               required={true}
+            />
+          </Grid>
+          <Grid
+            item
+            xs={12}
+            md={12}
+            sx={{
+              textAlign: "left",
+              "& .MuiFormControlLabel-root": { ml: 0 },
+            }}
+          >
+            <Field
+              id="status"
+              name="status"
+              label="Active"
+              component={CheckBoxComponent}
+              type="checkbox"
             />
           </Grid>
           <Grid item xs={12} md={12}>

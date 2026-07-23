@@ -37,6 +37,7 @@ class RefBankAccountsController extends Controller
             'prefix' => 'required',
             'added_by' => 'required',
             'modified_by' => 'required',
+            'status' => 'nullable|boolean',
         ]);
         $existingRecord = RefBankAccounts::where('description', $fields['description'])
             ->where('type', $fields['type'])                    
@@ -51,6 +52,7 @@ class RefBankAccountsController extends Controller
             ], 409);
         } else {
                 $fields['code'] = $this->generate_code();
+                $fields['status'] = $request->has('status') ? (int) $request->boolean('status') : 1;
                 RefBankAccounts::create($fields);
                 return response([
                         'result' => true,
@@ -88,6 +90,7 @@ class RefBankAccountsController extends Controller
             'bank_account_number' => 'required',
             'prefix'      => 'required',
             'type'        => 'required',
+            'status'      => 'nullable|boolean',
         ]);
         $data = RefBankAccounts::where('code','=',$id)->first();
         if(empty($data)){
@@ -105,6 +108,7 @@ class RefBankAccountsController extends Controller
             'prefix'      => $fields['prefix'],
             'bank_account_number' => $fields['bank_account_number'],
             'type'        => $fields['type'],
+            'status'      => (int) $request->boolean('status'),
         ]);
         $response = [
             'message' => '',
