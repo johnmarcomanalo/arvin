@@ -16,6 +16,7 @@ import { Field, formValueSelector, reduxForm } from "redux-form";
 import swal from "sweetalert";
 import BreadCrumbs from "components/breadCrumb/BreadCrumbs";
 import ButtonComponent from "components/button/Button";
+import CheckBoxComponent from "components/checkbox/CheckBox";
 import InputField from "components/inputFIeld/InputField";
 import SearchField from "components/inputFIeld/SearchField";
 import PageTitle from "components/pageTItle/PageTitle";
@@ -185,6 +186,23 @@ let IndexRefBankAccounts = (props) => {
                       label="Prefix (Company Prefix)"
                       component={InputField}
                       required={true}
+                    />
+                  </Grid>
+                  <Grid
+                    item
+                    xs={12}
+                    md={12}
+                    sx={{
+                      textAlign: "left",
+                      "& .MuiFormControlLabel-root": { ml: 0 },
+                    }}
+                  >
+                    <Field
+                      id="status"
+                      name="status"
+                      label="Active"
+                      component={CheckBoxComponent}
+                      type="checkbox"
                     />
                   </Grid>
                   <Grid item xs={12} md={12}>

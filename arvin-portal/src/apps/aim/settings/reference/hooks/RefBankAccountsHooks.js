@@ -27,6 +27,12 @@ const RefBankAccountsHooks = (props) => {
     { id: "type", label: "Type", align: "left" },
     { id: "bank_account_number", label: "Bank Accont Number", align: "left" },
     { id: "prefix", label: "Prefix (Document Prefix)", align: "left" },
+    {
+      id: "status",
+      label: "Status",
+      align: "left",
+      format: (value) => (Number(value) === 1 ? "ACTIVE" : "INACTIVE"),
+    },
   ];
   const [state, setState] = React.useState({
     debounceTimer: null,
@@ -99,6 +105,7 @@ const RefBankAccountsHooks = (props) => {
     props.initialize({
       added_by: account_details?.code,
       modified_by: account_details?.code,
+      status: true,
     });
     return () => cancelRequest();
   }, [refresh]);
